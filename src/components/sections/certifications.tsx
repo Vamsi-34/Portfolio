@@ -34,7 +34,7 @@ export default function Certifications() {
 
         <div className="grid md:grid-cols-2 gap-8">
           {certifications.map((cert, index) => (
-            <Card key={index} className="overflow-hidden shadow-lg hover:shadow-primary/20 hover:scale-105 transition-all duration-300">
+            <Card key={index} className="overflow-hidden shadow-lg hover:shadow-green-500/20 hover:scale-105 transition-all duration-300">
               <CardContent className="p-0">
                 <div className="aspect-video relative">
                   <Image 

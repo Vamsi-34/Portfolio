@@ -33,7 +33,7 @@ export default function Internships() {
 
         <div className="space-y-8 max-w-4xl mx-auto">
           {internships.map((internship, index) => (
-            <Card key={index} className="shadow-md hover:shadow-primary/20 hover:scale-105 transition-all duration-300">
+            <Card key={index} className="shadow-md hover:shadow-green-500/20 hover:scale-105 transition-all duration-300">
               <CardHeader>
                 <CardTitle className="text-xl font-headline">{internship.name}</CardTitle>
                 <CardDescription>{internship.duration}</CardDescription>

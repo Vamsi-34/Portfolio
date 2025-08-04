@@ -42,7 +42,7 @@ export default function About() {
             <h3 className="text-2xl font-bold font-headline text-foreground mb-6">Education</h3>
             <div className="space-y-6">
               {education.map((edu, index) => (
-                <Card key={index} className="overflow-hidden hover:scale-105 transition-all duration-300 hover:shadow-primary/20">
+                <Card key={index} className="overflow-hidden hover:scale-105 transition-all duration-300 hover:shadow-green-500/20">
                   <CardHeader className="p-4 bg-muted/50">
                     <CardTitle className="text-lg font-headline">{edu.degree}</CardTitle>
                   </CardHeader>

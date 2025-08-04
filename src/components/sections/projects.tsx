@@ -41,7 +41,7 @@ export default function Projects() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
-            <Card key={index} className="flex flex-col overflow-hidden shadow-lg hover:shadow-primary/20 hover:scale-105 transition-all duration-300">
+            <Card key={index} className="flex flex-col overflow-hidden shadow-lg hover:shadow-green-500/20 hover:scale-105 transition-all duration-300">
               <CardHeader className="p-0">
                 <div className="aspect-video relative">
                     <iframe

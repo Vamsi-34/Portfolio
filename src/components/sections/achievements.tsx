@@ -31,7 +31,7 @@ export default function Achievements() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {achievements.map((achievement, index) => (
-            <Card key={index} className="flex flex-col text-center items-center p-6 shadow-md hover:shadow-primary/20 hover:scale-105 transition-all duration-300">
+            <Card key={index} className="flex flex-col text-center items-center p-6 shadow-md hover:shadow-green-500/20 hover:scale-105 transition-all duration-300">
               <Award className="h-12 w-12 text-accent mb-4" />
               <CardContent className="flex-grow">
                 <p className="text-foreground/90">{achievement.text}</p>
