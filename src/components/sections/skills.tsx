@@ -1,31 +1,58 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Cpu, BrainCircuit, Database, Wrench, Code, UserCheck } from 'lucide-react';
+import { Progress } from "@/components/ui/progress";
 
 const technicalSkills = {
   "Programming Languages": {
     icon: <Code className="h-6 w-6 text-primary" />,
-    skills: ["Python", "C", "Java"]
+    skills: [
+        { name: "Python", level: 90 },
+        { name: "C", level: 80 },
+        { name: "Java", level: 75 }
+    ]
   },
   "Big Data and Cloud": {
     icon: <Cpu className="h-6 w-6 text-primary" />,
-    skills: ["AWS", "PySpark", "Hadoop", "Microsoft Azure"]
+    skills: [
+        { name: "AWS", level: 85 },
+        { name: "PySpark", level: 70 },
+        { name: "Hadoop", level: 65 },
+        { name: "Microsoft Azure", level: 60 }
+    ]
   },
   "Machine Learning and AI": {
     icon: <BrainCircuit className="h-6 w-6 text-primary" />,
-    skills: ["Scikit-learn", "OpenCV", "LangChain"]
+    skills: [
+        { name: "Scikit-learn", level: 85 },
+        { name: "OpenCV", level: 80 },
+        { name: "LangChain", level: 70 }
+    ]
   },
   "Database Systems": {
     icon: <Database className="h-6 w-6 text-primary" />,
-    skills: ["MySQL", "MongoDB"]
+    skills: [
+        { name: "MySQL", level: 90 },
+        { name: "MongoDB", level: 75 }
+    ]
+  },
+    "Web Technologies": {
+    icon: <Code className="h-6 w-6 text-primary" />,
+    skills: [
+        { name: "HTML", level: 95 },
+        { name: "CSS", level: 90 },
+        { name: "JavaScript", level: 80 },
+        { name: "PHP", level: 70 }
+    ]
   },
   "Tools": {
     icon: <Wrench className="h-6 w-6 text-primary" />,
-    skills: ["Git", "Jira", "Figma", "Canva"]
+    skills: [
+        { name: "Git", level: 85 },
+        { name: "Jira", level: 80 },
+        { name: "Figma", level: 75 },
+        { name: "Canva", level: 90 }
+    ]
   },
-  "Web Technologies": {
-    icon: <Code className="h-6 w-6 text-primary" />,
-    skills: ["HTML", "CSS", "JavaScript", "PHP"]
-  }
 };
 
 const softSkills = {
@@ -54,10 +81,16 @@ export default function Skills() {
                 {icon}
                 <CardTitle className="font-headline">{category}</CardTitle>
               </CardHeader>
-              <CardContent>
-                <ul className="list-disc list-inside text-foreground/80">
-                  {skills.map(skill => <li key={skill}>{skill}</li>)}
-                </ul>
+              <CardContent className="space-y-4">
+                {skills.map(skill => (
+                    <div key={skill.name}>
+                        <div className="flex justify-between mb-1">
+                            <span className="text-sm font-medium text-foreground/80">{skill.name}</span>
+                            <span className="text-sm font-medium text-primary">{skill.level}%</span>
+                        </div>
+                        <Progress value={skill.level} aria-label={`${skill.name} proficiency`} />
+                    </div>
+                ))}
               </CardContent>
             </Card>
           ))}

@@ -8,6 +8,7 @@ import Skills from '@/components/sections/skills';
 import Achievements from '@/components/sections/achievements';
 import Contact from '@/components/sections/contact';
 import Footer from '@/components/footer';
+import { ScrollAnimator } from '@/components/scroll-animator';
 
 export default function Home() {
   return (
@@ -15,13 +16,27 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <About />
-        <Projects />
-        <Internships />
-        <Certifications />
-        <Skills />
-        <Achievements />
-        <Contact />
+        <ScrollAnimator>
+            <About />
+        </ScrollAnimator>
+        <ScrollAnimator>
+            <Projects />
+        </ScrollAnimator>
+        <ScrollAnimator>
+            <Internships />
+        </ScrollAnimator>
+        <ScrollAnimator>
+            <Certifications />
+        </ScrollAnimator>
+        <ScrollAnimator>
+            <Skills />
+        </ScrollAnimator>
+        <ScrollAnimator>
+            <Achievements />
+        </ScrollAnimator>
+        <ScrollAnimator>
+            <Contact />
+        </ScrollAnimator>
       </main>
       <Footer />
     </div>
