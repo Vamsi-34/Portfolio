@@ -13,6 +13,7 @@ export function ScrollAnimator({ children }: ScrollAnimatorProps) {
     useEffect(() => {
         const observer = new IntersectionObserver(
             ([entry]) => {
+                // We only want to trigger this once
                 if (entry.isIntersecting) {
                     setIsVisible(true);
                     if(ref.current) {
@@ -21,7 +22,7 @@ export function ScrollAnimator({ children }: ScrollAnimatorProps) {
                 }
             },
             {
-                rootMargin: '0px 0px -10% 0px',
+                rootMargin: '0px 0px -20% 0px', // Trigger when 20% of the element is visible
             }
         );
 
@@ -31,6 +32,7 @@ export function ScrollAnimator({ children }: ScrollAnimatorProps) {
 
         return () => {
             if (ref.current) {
+                // eslint-disable-next-line react-hooks/exhaustive-deps
                 observer.unobserve(ref.current);
             }
         };
@@ -39,7 +41,7 @@ export function ScrollAnimator({ children }: ScrollAnimatorProps) {
     return (
         <div 
             ref={ref} 
-            className={`transition-opacity duration-500 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}
+            className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         >
             {children}
         </div>
