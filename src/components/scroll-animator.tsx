@@ -4,16 +4,16 @@ import { useRef, useEffect, useState, ReactNode } from 'react';
 
 interface ScrollAnimatorProps {
     children: ReactNode;
+    animationType?: 'up' | 'left' | 'right';
 }
 
-export function ScrollAnimator({ children }: ScrollAnimatorProps) {
+export function ScrollAnimator({ children, animationType = 'up' }: ScrollAnimatorProps) {
     const ref = useRef<HTMLDivElement>(null);
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
             ([entry]) => {
-                // We only want to trigger this once
                 if (entry.isIntersecting) {
                     setIsVisible(true);
                     if(ref.current) {
@@ -22,7 +22,7 @@ export function ScrollAnimator({ children }: ScrollAnimatorProps) {
                 }
             },
             {
-                rootMargin: '0px 0px -20% 0px', // Trigger when 20% of the element is visible
+                rootMargin: '0px 0px -20% 0px',
             }
         );
 
@@ -38,10 +38,22 @@ export function ScrollAnimator({ children }: ScrollAnimatorProps) {
         };
     }, []);
 
+    const getAnimationClasses = () => {
+        switch (animationType) {
+            case 'left':
+                return isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-20';
+            case 'right':
+                return isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-20';
+            case 'up':
+            default:
+                return isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10';
+        }
+    }
+
     return (
         <div 
             ref={ref} 
-            className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+            className={`transition-all duration-1000 ease-out ${getAnimationClasses()}`}
         >
             {children}
         </div>

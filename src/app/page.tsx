@@ -22,9 +22,7 @@ export default function Home() {
         <ScrollAnimator>
             <Projects />
         </ScrollAnimator>
-        <ScrollAnimator>
-            <Internships />
-        </ScrollAnimator>
+        <Internships />
         <ScrollAnimator>
             <Certifications />
         </ScrollAnimator>
