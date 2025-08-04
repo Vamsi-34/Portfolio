@@ -28,7 +28,7 @@ const leadershipQualities = [
 
 export default function About() {
   return (
-    <section id="about" className="bg-secondary py-20">
+    <section id="about" className="bg-secondary py-20 bg-opacity-50 backdrop-blur-sm">
       <div className="container mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary">About Me</h2>
@@ -42,7 +42,7 @@ export default function About() {
             <h3 className="text-2xl font-bold font-headline text-foreground mb-6">Education</h3>
             <div className="space-y-6">
               {education.map((edu, index) => (
-                <Card key={index} className="overflow-hidden">
+                <Card key={index} className="overflow-hidden hover:scale-105 transition-all duration-300 hover:shadow-primary/20">
                   <CardHeader className="p-4 bg-muted/50">
                     <CardTitle className="text-lg font-headline">{edu.degree}</CardTitle>
                   </CardHeader>
@@ -59,7 +59,7 @@ export default function About() {
             <ul className="space-y-4">
               {leadershipQualities.map((quality, index) => (
                 <li key={index} className="flex items-start">
-                  <CheckCircle2 className="h-5 w-5 text-accent mr-3 mt-1 flex-shrink-0" />
+                  <CheckCircle2 className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
                   <span>{quality}</span>
                 </li>
               ))}

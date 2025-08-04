@@ -62,9 +62,9 @@ export default function Contact() {
 
   return (
     <>
-      <section id="contact" className="bg-secondary py-20">
+      <section id="contact" className="bg-secondary py-20 bg-opacity-50 backdrop-blur-sm">
         <div className="container mx-auto">
-          <Card className="max-w-2xl mx-auto shadow-xl">
+          <Card className="max-w-2xl mx-auto shadow-xl bg-card/80">
             <CardHeader className="text-center">
               <CardTitle className="text-3xl md:text-4xl font-bold font-headline text-primary">Contact Me</CardTitle>
               <CardDescription className="mt-2 text-lg">

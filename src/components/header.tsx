@@ -58,7 +58,7 @@ export default function Header() {
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] bg-background">
+            <SheetContent side="right" className="w-[300px] bg-background border-l-border">
               <div className="flex flex-col h-full p-4">
                 <div className="flex justify-between items-center mb-8">
                   <Link href="/" className="text-xl font-bold font-headline text-primary">

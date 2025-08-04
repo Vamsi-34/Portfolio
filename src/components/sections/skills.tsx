@@ -37,7 +37,7 @@ const softSkills = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-secondary py-20">
+    <section id="skills" className="bg-secondary py-20 bg-opacity-50 backdrop-blur-sm">
       <div className="container mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary">Skills</h2>
@@ -49,7 +49,7 @@ export default function Skills() {
         <h3 className="text-2xl font-bold font-headline text-center mb-8">Technical Skills</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
           {Object.entries(technicalSkills).map(([category, { icon, skills }]) => (
-            <Card key={category} className="shadow-md hover:shadow-lg transition-shadow duration-300">
+            <Card key={category} className="shadow-md hover:shadow-primary/20 hover:scale-105 transition-all duration-300">
               <CardHeader className="flex flex-row items-center gap-4">
                 {icon}
                 <CardTitle className="font-headline">{category}</CardTitle>
@@ -66,7 +66,7 @@ export default function Skills() {
         <h3 className="text-2xl font-bold font-headline text-center mb-8">Soft Skills</h3>
         <div className="max-w-md mx-auto">
          {Object.entries(softSkills).map(([category, { icon, skills }]) => (
-            <Card key={category} className="shadow-md hover:shadow-lg transition-shadow duration-300">
+            <Card key={category} className="shadow-md hover:shadow-primary/20 hover:scale-105 transition-all duration-300">
               <CardHeader className="flex flex-row items-center gap-4">
                  {icon}
                 <CardTitle className="font-headline">{category}</CardTitle>

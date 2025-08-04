@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,27 +7,24 @@ import { Github, ExternalLink } from 'lucide-react';
 const projects = [
   {
     name: "Face Recognition Attendance System",
-    video_placeholder: "https://placehold.co/1280x720.png",
+    video_placeholder: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     technologies: ["Python", "OpenCV", "Tkinter", "MySQL"],
     details_pdf_placeholder: "#",
     github_link: "https://github.com/Vamsi24-coder",
-    hint: "facial recognition software"
   },
   {
     name: "Student Arena Website",
-    video_placeholder: "https://placehold.co/1280x720.png",
+    video_placeholder: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     technologies: ["JavaScript", "HTML5", "CSS3", "PHP", "MySQL"],
     details_pdf_placeholder: "#",
     github_link: "https://github.com/Vamsi24-coder",
-    hint: "student portal dashboard"
   },
   {
     name: "Doc to Data Extraction System",
-    video_placeholder: "https://placehold.co/1280x720.png",
+    video_placeholder: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     technologies: ["Python", "Flask", "Regex", "HTML", "CSS"],
     details_pdf_placeholder: "#",
     github_link: "https://github.com/Vamsi24-coder",
-    hint: "data extraction interface"
   }
 ];
 
@@ -45,17 +41,16 @@ export default function Projects() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
-            <Card key={index} className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <Card key={index} className="flex flex-col overflow-hidden shadow-lg hover:shadow-primary/20 hover:scale-105 transition-all duration-300">
               <CardHeader className="p-0">
                 <div className="aspect-video relative">
-                    <Image 
-                        src={project.video_placeholder} 
-                        alt={`${project.name} demo`} 
-                        fill
-                        className="object-cover"
-                        data-ai-hint={project.hint}
-                    />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <iframe
+                        className="absolute inset-0 w-full h-full"
+                        src={project.video_placeholder}
+                        title={`${project.name} demo video`}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                    ></iframe>
                 </div>
               </CardHeader>
               <CardContent className="p-6 flex-grow">

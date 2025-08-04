@@ -22,7 +22,7 @@ const internships = [
 
 export default function Internships() {
   return (
-    <section id="internships" className="bg-secondary py-20">
+    <section id="internships" className="bg-secondary py-20 bg-opacity-50 backdrop-blur-sm">
       <div className="container mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold font-headline text-primary">Internships</h2>
@@ -33,7 +33,7 @@ export default function Internships() {
 
         <div className="space-y-8 max-w-4xl mx-auto">
           {internships.map((internship, index) => (
-            <Card key={index} className="shadow-md hover:shadow-lg transition-shadow duration-300">
+            <Card key={index} className="shadow-md hover:shadow-primary/20 hover:scale-105 transition-all duration-300">
               <CardHeader>
                 <CardTitle className="text-xl font-headline">{internship.name}</CardTitle>
                 <CardDescription>{internship.duration}</CardDescription>

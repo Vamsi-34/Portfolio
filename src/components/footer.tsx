@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary">
+    <footer className="bg-secondary bg-opacity-50 backdrop-blur-sm">
       <div className="container mx-auto py-8 text-center text-secondary-foreground">
         <div className="flex justify-center space-x-4 mb-4">
           <Link href="https://github.com/Vamsi24-coder" target="_blank" rel="noopener noreferrer">
